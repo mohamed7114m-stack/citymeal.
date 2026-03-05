@@ -1,0 +1,1418 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>City Meal | Restaurant Marocain & Fast Food Premium à Oujda</title>
+  <meta name="description" content="City Meal à Oujda : plats marocains authentiques et fast food premium. Commande WhatsApp, menu complet, localisation Google Maps, horaires et contact." />
+  <meta name="theme-color" content="#0b0b0e" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root{
+      --bg0:#060607;
+      --bg1:#0b0b0e;
+      --card:#111118;
+      --card2:#151523;
+      --text:#f3f4f6;
+      --muted:#b6bcc9;
+      --line:rgba(255,255,255,.08);
+      --shadow: 0 18px 50px rgba(0,0,0,.55);
+      --shadow2: 0 10px 30px rgba(0,0,0,.45);
+      --accent:#ff7a00;
+      --accent2:#ff9a3d;
+      --radius:18px;
+      --radius2:24px;
+      --max:1200px;
+    }
+
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0;
+      font-family:Poppins, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      color:var(--text);
+      background: radial-gradient(1200px 800px at 70% -10%, rgba(255,122,0,.18), transparent 60%),
+                  radial-gradient(900px 700px at 15% 10%, rgba(255,122,0,.12), transparent 58%),
+                  linear-gradient(180deg, var(--bg0), var(--bg1));
+      min-height:100vh;
+      overflow-x:hidden;
+    }
+
+    /* Subtle "charcoal texture" */
+    body:before{
+      content:"";
+      position:fixed;
+      inset:0;
+      pointer-events:none;
+      opacity:.12;
+      mix-blend-mode:overlay;
+      background-image:url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="260" height="260"><filter id="n"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="3" stitchTiles="stitch"/></filter><rect width="260" height="260" filter="url(%23n)" opacity=".55"/></svg>');
+      background-size:260px 260px;
+    }
+
+    a{color:inherit; text-decoration:none}
+    img{max-width:100%; display:block}
+    button{font-family:inherit}
+    .container{width:min(var(--max), calc(100% - 32px)); margin:0 auto}
+    .section{padding:72px 0}
+    .section-title{
+      font-size:clamp(22px, 3vw, 34px);
+      margin:0 0 18px;
+      letter-spacing:.2px;
+    }
+    .section-sub{
+      margin:0 0 28px;
+      color:var(--muted);
+      line-height:1.6;
+      max-width:72ch;
+    }
+
+    /* Navbar */
+    .nav{
+      position:sticky;
+      top:0;
+      z-index:50;
+      background:rgba(8,8,10,.52);
+      backdrop-filter: blur(10px);
+      border-bottom:1px solid rgba(255,255,255,.06);
+    }
+    .nav-inner{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      padding:12px 0;
+      gap:12px;
+    }
+    .brand{
+      display:flex; align-items:center; gap:10px;
+      font-weight:800;
+      letter-spacing:.3px;
+    }
+    .brand-badge{
+      width:38px;height:38px;border-radius:12px;
+      background:linear-gradient(135deg, rgba(255,122,0,.95), rgba(255,154,61,.85));
+      box-shadow:0 16px 35px rgba(255,122,0,.18);
+      display:grid; place-items:center;
+      border:1px solid rgba(255,255,255,.12);
+    }
+    .brand-badge svg{filter:drop-shadow(0 10px 18px rgba(0,0,0,.45))}
+    .brand small{display:block; font-weight:600; color:rgba(255,255,255,.7); margin-top:1px; font-size:12px}
+    .nav-links{
+      display:flex;
+      gap:14px;
+      align-items:center;
+    }
+    .nav-links a{
+      color:rgba(255,255,255,.85);
+      font-weight:600;
+      font-size:13px;
+      padding:10px 10px;
+      border-radius:999px;
+      border:1px solid transparent;
+      transition:transform .18s ease, background .18s ease, border-color .18s ease, color .18s ease;
+      white-space:nowrap;
+    }
+    .nav-links a:hover{
+      background:rgba(255,122,0,.10);
+      border-color:rgba(255,122,0,.28);
+      transform:translateY(-1px);
+      color:white;
+    }
+    .nav-cta{
+      display:flex; gap:10px; align-items:center;
+    }
+    .icon-btn{
+      width:42px; height:42px; border-radius:14px;
+      border:1px solid rgba(255,255,255,.10);
+      background:linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.03));
+      display:grid; place-items:center;
+      color:rgba(255,255,255,.9);
+      cursor:pointer;
+      transition:transform .18s ease, border-color .18s ease, background .18s ease;
+    }
+    .icon-btn:hover{
+      transform:translateY(-1px);
+      border-color:rgba(255,122,0,.35);
+      background:linear-gradient(180deg, rgba(255,122,0,.14), rgba(255,255,255,.03));
+    }
+
+    /* Mobile menu */
+    .burger{display:none}
+    .drawer{
+      display:none;
+      border-top:1px solid rgba(255,255,255,.06);
+      padding:10px 0 16px;
+    }
+    .drawer a{
+      display:block;
+      padding:12px 12px;
+      border-radius:14px;
+      border:1px solid rgba(255,255,255,.08);
+      margin:8px 0;
+      color:rgba(255,255,255,.9);
+      background:rgba(255,255,255,.03);
+      transition:transform .18s ease, border-color .18s ease, background .18s ease;
+      font-weight:600;
+    }
+    .drawer a:hover{
+      transform:translateY(-1px);
+      border-color:rgba(255,122,0,.32);
+      background:rgba(255,122,0,.10);
+    }
+
+    @media (max-width: 940px){
+      .nav-links{display:none}
+      .burger{display:grid}
+      .drawer{display:none}
+      .drawer.open{display:block}
+    }
+
+    /* Buttons */
+    .btn{
+      border:1px solid rgba(255,255,255,.12);
+      background:linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.03));
+      color:white;
+      padding:12px 16px;
+      border-radius:999px;
+      font-weight:700;
+      font-size:14px;
+      cursor:pointer;
+      transition:transform .18s ease, box-shadow .18s ease, border-color .18s ease, background .18s ease;
+      display:inline-flex; align-items:center; gap:10px;
+      box-shadow:0 16px 30px rgba(0,0,0,.35);
+      user-select:none;
+    }
+    .btn:hover{transform:translateY(-1px); border-color:rgba(255,122,0,.35)}
+    .btn:active{transform:translateY(0px)}
+    .btn-primary{
+      border-color:rgba(255,122,0,.40);
+      background:linear-gradient(135deg, rgba(255,122,0,.98), rgba(255,154,61,.90));
+      box-shadow:0 22px 45px rgba(255,122,0,.16), 0 18px 35px rgba(0,0,0,.45);
+    }
+    .btn-primary:hover{
+      box-shadow:0 26px 60px rgba(255,122,0,.18), 0 18px 35px rgba(0,0,0,.48);
+    }
+    .btn-ghost{
+      background:rgba(255,255,255,.04);
+      box-shadow:none;
+    }
+
+    /* Hero */
+    .hero{
+      position:relative;
+      padding:70px 0 34px;
+    }
+    .hero-card{
+      position:relative;
+      border-radius:var(--radius2);
+      overflow:hidden;
+      border:1px solid rgba(255,255,255,.10);
+      box-shadow:var(--shadow);
+      min-height:520px;
+      display:grid;
+      align-items:end;
+      background:
+        radial-gradient(1100px 520px at 70% 0%, rgba(255,122,0,.30), transparent 56%),
+        linear-gradient(180deg, rgba(0,0,0,.30), rgba(0,0,0,.80));
+    }
+    .hero-card:before{
+      content:"";
+      position:absolute; inset:0;
+      background-image:
+        url("https://images.unsplash.com/photo-1604909053198-7f171b0d0f58?auto=format&fit=crop&w=1800&q=75");
+      background-size:cover;
+      background-position:center;
+      filter:saturate(1.08) contrast(1.05) brightness(.92);
+      transform:scale(1.02);
+      z-index:-2;
+    }
+    .hero-card:after{
+      content:"";
+      position:absolute; inset:0;
+      background:
+        linear-gradient(90deg, rgba(6,6,7,.85), rgba(6,6,7,.20) 55%, rgba(6,6,7,.70)),
+        radial-gradient(700px 420px at 30% 30%, rgba(255,122,0,.20), transparent 62%);
+      z-index:-1;
+    }
+    .hero-content{
+      padding:clamp(18px, 4vw, 40px);
+      display:grid;
+      grid-template-columns: 1.2fr .8fr;
+      gap:26px;
+      align-items:end;
+    }
+    .hero h1{
+      margin:0 0 8px;
+      font-size:clamp(34px, 4.8vw, 58px);
+      letter-spacing:.2px;
+      line-height:1.06;
+    }
+    .hero .tagline{
+      margin:0 0 18px;
+      color:rgba(255,255,255,.85);
+      font-size:clamp(14px, 1.6vw, 18px);
+      line-height:1.6;
+      max-width:58ch;
+    }
+    .hero-actions{
+      display:flex; gap:12px; flex-wrap:wrap;
+      margin-top:14px;
+    }
+    .hero-meta{
+      background:linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.03));
+      border:1px solid rgba(255,255,255,.10);
+      border-radius:var(--radius);
+      padding:16px;
+      box-shadow:var(--shadow2);
+    }
+    .hero-meta .pill{
+      display:inline-flex; align-items:center; gap:8px;
+      padding:8px 12px;
+      border-radius:999px;
+      border:1px solid rgba(255,122,0,.30);
+      background:rgba(255,122,0,.10);
+      color:rgba(255,255,255,.92);
+      font-weight:700;
+      font-size:12px;
+      margin-bottom:10px;
+    }
+    .hero-meta p{
+      margin:8px 0 0;
+      color:var(--muted);
+      line-height:1.6;
+      font-size:13px;
+    }
+    .hero-stats{
+      margin-top:14px;
+      display:grid;
+      grid-template-columns:repeat(3, 1fr);
+      gap:10px;
+    }
+    .stat{
+      border:1px solid rgba(255,255,255,.08);
+      background:rgba(0,0,0,.20);
+      border-radius:16px;
+      padding:10px 10px;
+    }
+    .stat strong{display:block; font-size:14px}
+    .stat span{display:block; color:var(--muted); font-size:12px; margin-top:2px}
+
+    @media (max-width: 900px){
+      .hero-content{grid-template-columns:1fr; align-items:start}
+      .hero-card{min-height:560px}
+      .hero-meta{max-width:640px}
+    }
+
+    /* About + features */
+    .grid-3{
+      display:grid;
+      grid-template-columns:repeat(3, 1fr);
+      gap:14px;
+    }
+    @media (max-width: 900px){
+      .grid-3{grid-template-columns:1fr}
+    }
+    .feature{
+      border-radius:var(--radius);
+      background:linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.03));
+      border:1px solid rgba(255,255,255,.10);
+      box-shadow:var(--shadow2);
+      padding:16px;
+      transition:transform .18s ease, border-color .18s ease, background .18s ease;
+    }
+    .feature:hover{
+      transform:translateY(-2px);
+      border-color:rgba(255,122,0,.28);
+      background:linear-gradient(180deg, rgba(255,122,0,.10), rgba(255,255,255,.03));
+    }
+    .feature .icon{
+      width:44px; height:44px; border-radius:16px;
+      display:grid; place-items:center;
+      background:rgba(255,122,0,.13);
+      border:1px solid rgba(255,122,0,.28);
+      margin-bottom:12px;
+    }
+    .feature h3{
+      margin:0 0 6px;
+      font-size:16px;
+      letter-spacing:.2px;
+    }
+    .feature p{
+      margin:0;
+      color:var(--muted);
+      line-height:1.6;
+      font-size:13px;
+    }
+
+    /* Menu */
+    .menu-grid{
+      display:grid;
+      grid-template-columns:repeat(2, 1fr);
+      gap:16px;
+    }
+    @media (max-width: 980px){
+      .menu-grid{grid-template-columns:1fr}
+    }
+    .menu-card{
+      border-radius:var(--radius2);
+      overflow:hidden;
+      border:1px solid rgba(255,255,255,.10);
+      background:linear-gradient(180deg, rgba(255,255,255,.05), rgba(255,255,255,.02));
+      box-shadow:var(--shadow2);
+      transition:transform .18s ease, border-color .18s ease;
+    }
+    .menu-card:hover{
+      transform:translateY(-2px);
+      border-color:rgba(255,122,0,.24);
+    }
+    .menu-media{
+      position:relative;
+      aspect-ratio: 16 / 9;
+      overflow:hidden;
+      background:#0e0e12;
+    }
+    .menu-media img{
+      width:100%;
+      height:100%;
+      object-fit:cover;
+      filter:saturate(1.04) contrast(1.04) brightness(.95);
+      transform:scale(1.02);
+      transition:transform .6s ease;
+    }
+    .menu-card:hover .menu-media img{transform:scale(1.08)}
+    .menu-bar{
+      display:flex; align-items:center; justify-content:space-between;
+      gap:12px;
+      padding:12px 14px;
+      background:linear-gradient(135deg, rgba(255,122,0,.96), rgba(255,154,61,.88));
+      color:#140a02;
+      font-weight:900;
+      letter-spacing:.4px;
+      text-transform:uppercase;
+      font-size:13px;
+    }
+    .menu-body{padding:14px}
+    .menu-note{
+      margin:0 0 12px;
+      color:rgba(255,255,255,.82);
+      font-size:13px;
+      line-height:1.6;
+    }
+    .menu-list{display:grid; gap:10px}
+    .menu-row{
+      display:grid;
+      grid-template-columns: 1fr auto;
+      gap:10px;
+      align-items:center;
+      padding:10px 10px;
+      border-radius:16px;
+      border:1px solid rgba(255,255,255,.08);
+      background:rgba(0,0,0,.18);
+      transition:border-color .18s ease, transform .18s ease;
+    }
+    .menu-row:hover{
+      border-color:rgba(255,122,0,.24);
+      transform:translateY(-1px);
+    }
+    .item-title{
+      display:flex;
+      flex-direction:column;
+      gap:2px;
+      min-width:0;
+    }
+    .item-title strong{
+      font-size:13.5px;
+      letter-spacing:.1px;
+      white-space:nowrap;
+      overflow:hidden;
+      text-overflow:ellipsis;
+    }
+    .item-title small{
+      color:var(--muted);
+      font-size:12px;
+      line-height:1.3;
+    }
+    .item-right{
+      display:flex;
+      align-items:center;
+      gap:10px;
+      flex-wrap:wrap;
+      justify-content:flex-end;
+    }
+    .price{
+      color:var(--accent);
+      font-weight:900;
+      font-size:13px;
+      letter-spacing:.2px;
+      min-width:84px;
+      text-align:right;
+      white-space:nowrap;
+    }
+    .qty{
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      border:1px solid rgba(255,255,255,.10);
+      border-radius:999px;
+      padding:6px 8px;
+      background:rgba(255,255,255,.03);
+    }
+    .qty button{
+      width:28px; height:28px;
+      border-radius:999px;
+      border:1px solid rgba(255,255,255,.12);
+      background:rgba(0,0,0,.25);
+      color:white;
+      font-weight:900;
+      cursor:pointer;
+      transition:transform .15s ease, border-color .18s ease, background .18s ease;
+    }
+    .qty button:hover{transform:translateY(-1px); border-color:rgba(255,122,0,.28); background:rgba(255,122,0,.12)}
+    .qty input{
+      width:34px;
+      text-align:center;
+      background:transparent;
+      border:none;
+      color:white;
+      font-weight:800;
+      outline:none;
+      font-size:13px;
+    }
+    .subhead{
+      margin:12px 0 6px;
+      color:rgba(255,255,255,.92);
+      font-weight:900;
+      font-size:12px;
+      letter-spacing:.28px;
+      text-transform:uppercase;
+      display:flex;
+      align-items:center;
+      gap:10px;
+    }
+    .subhead:after{
+      content:"";
+      height:1px;
+      flex:1;
+      background:linear-gradient(90deg, rgba(255,122,0,.35), rgba(255,255,255,.04));
+    }
+    .menu-footer{
+      display:flex;
+      gap:10px;
+      align-items:center;
+      justify-content:space-between;
+      padding:12px 14px 14px;
+      border-top:1px solid rgba(255,255,255,.08);
+      background:rgba(0,0,0,.12);
+      flex-wrap:wrap;
+    }
+    .hint{
+      color:var(--muted);
+      font-size:12px;
+      line-height:1.4;
+    }
+
+    /* Map */
+    .map-card{
+      border-radius:var(--radius2);
+      overflow:hidden;
+      border:1px solid rgba(255,255,255,.10);
+      background:linear-gradient(180deg, rgba(255,255,255,.05), rgba(255,255,255,.02));
+      box-shadow:var(--shadow2);
+    }
+    .map-top{
+      padding:14px;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:12px;
+      flex-wrap:wrap;
+    }
+    .map-top .address{
+      color:var(--muted);
+      font-size:13px;
+      line-height:1.5;
+    }
+    .map-embed{
+      border-top:1px solid rgba(255,255,255,.08);
+      background:#0c0c10;
+      aspect-ratio: 16 / 9;
+      min-height:320px;
+    }
+    .map-embed iframe{width:100%; height:100%; border:0}
+
+    /* Contact */
+    .contact-grid{
+      display:grid;
+      grid-template-columns: 1.1fr .9fr;
+      gap:16px;
+      align-items:stretch;
+    }
+    @media (max-width: 980px){
+      .contact-grid{grid-template-columns:1fr}
+    }
+    .panel{
+      border-radius:var(--radius2);
+      border:1px solid rgba(255,255,255,.10);
+      background:linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.03));
+      box-shadow:var(--shadow2);
+      padding:16px;
+    }
+    .contact-row{
+      display:flex; align-items:center; justify-content:space-between;
+      gap:12px; padding:12px 12px;
+      border:1px solid rgba(255,255,255,.08);
+      border-radius:18px;
+      background:rgba(0,0,0,.18);
+      margin-top:12px;
+      flex-wrap:wrap;
+    }
+    .contact-row .left{
+      display:flex; align-items:center; gap:12px;
+      min-width:240px;
+    }
+    .bubble{
+      width:44px; height:44px; border-radius:16px;
+      display:grid; place-items:center;
+      border:1px solid rgba(255,122,0,.25);
+      background:rgba(255,122,0,.10);
+      flex:0 0 auto;
+    }
+    .contact-row strong{display:block}
+    .contact-row small{display:block; color:var(--muted); margin-top:2px}
+    .socials{display:flex; gap:10px; flex-wrap:wrap}
+    .social-btn{
+      display:inline-flex; align-items:center; gap:10px;
+      padding:12px 14px;
+      border-radius:999px;
+      border:1px solid rgba(255,255,255,.10);
+      background:rgba(255,255,255,.03);
+      font-weight:800;
+      cursor:pointer;
+      transition:transform .18s ease, border-color .18s ease, background .18s ease;
+      color:white;
+    }
+    .social-btn:hover{
+      transform:translateY(-1px);
+      border-color:rgba(255,122,0,.30);
+      background:rgba(255,122,0,.10);
+    }
+    .fineprint{
+      color:var(--muted);
+      font-size:12px;
+      line-height:1.6;
+      margin-top:12px;
+    }
+
+    /* Reveal animations */
+    .reveal{
+      opacity:0;
+      transform:translateY(14px);
+      transition:opacity .7s ease, transform .7s ease;
+      will-change:opacity, transform;
+    }
+    .reveal.show{
+      opacity:1;
+      transform:translateY(0);
+    }
+
+    /* Back to top */
+    .backtop{
+      position:fixed;
+      right:16px;
+      bottom:16px;
+      z-index:60;
+      opacity:0;
+      transform:translateY(8px);
+      pointer-events:none;
+      transition:opacity .2s ease, transform .2s ease;
+    }
+    .backtop.show{
+      opacity:1;
+      transform:translateY(0);
+      pointer-events:auto;
+    }
+
+    /* Footer */
+    .footer{
+      padding:28px 0 40px;
+      border-top:1px solid rgba(255,255,255,.06);
+      color:rgba(255,255,255,.75);
+      font-size:12px;
+    }
+
+    /* Reduce motion */
+    @media (prefers-reduced-motion: reduce){
+      *{scroll-behavior:auto !important}
+      .reveal{transition:none}
+      .btn,.menu-card,.menu-row,.feature,.icon-btn,.social-btn,.qty button,.nav-links a{transition:none}
+      .menu-media img{transition:none}
+    }
+  </style>
+</head>
+<body>
+  <header class="nav" role="banner">
+    <div class="container">
+      <div class="nav-inner">
+        <a class="brand" href="#accueil" aria-label="City Meal - Accueil">
+          <span class="brand-badge" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+              <path d="M7 21h10M8 21c-.7-2.3-2-4-2-7.2C6 9 8.9 6.5 12 6.5S18 9 18 13.8c0 3.2-1.3 4.9-2 7.2" stroke="rgba(20,10,2,.95)" stroke-width="2" stroke-linecap="round"/>
+              <path d="M9 6c.2-1.7 1.5-3 3-3s2.8 1.3 3 3" stroke="rgba(20,10,2,.95)" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+          </span>
+          <span>
+            City Meal
+            <small>Saveur & Fast Food Premium</small>
+          </span>
+        </a>
+
+        <nav class="nav-links" aria-label="Navigation principale">
+          <a href="#accueil">Accueil</a>
+          <a href="#apropos">À propos</a>
+          <a href="#menu">Menu</a>
+          <a href="#localisation">Localisation</a>
+          <a href="#contact">Contact</a>
+        </nav>
+
+        <div class="nav-cta">
+          <a class="btn btn-primary" href="https://wa.me/212616970672?text=Bonjour%20City%20Meal%2C%20je%20veux%20commander%20%3A" target="_blank" rel="noopener" aria-label="Commander via WhatsApp">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M20 11.9c0 4.4-3.6 8-8 8-1.4 0-2.8-.4-4-1l-4 1 1.1-3.8C4.4 14.9 4 13.4 4 11.9c0-4.4 3.6-8 8-8s8 3.6 8 8Z" stroke="rgba(20,10,2,.95)" stroke-width="2" />
+              <path d="M9.2 9.2c.3-.6.5-.6.8-.6h.6c.2 0 .4.1.5.4l.8 1.9c.1.2 0 .5-.1.6l-.5.6c.5 1 1.4 1.8 2.3 2.3l.6-.5c.2-.2.4-.2.6-.1l1.9.8c.3.1.4.3.4.5v.6c0 .3 0 .5-.6.8-.5.3-1.7.7-3.8-.1-2.1-.9-4-2.8-4.9-4.9-.8-2.1-.4-3.3-.1-3.8Z" fill="rgba(20,10,2,.95)"/>
+            </svg>
+            Commander
+          </a>
+          <button class="icon-btn burger" id="burgerBtn" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="mobileDrawer">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M4 7h16M4 12h16M4 17h16" stroke="rgba(255,255,255,.9)" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="drawer" id="mobileDrawer" role="navigation" aria-label="Navigation mobile">
+        <a href="#accueil" class="drawer-link">Accueil</a>
+        <a href="#apropos" class="drawer-link">À propos</a>
+        <a href="#menu" class="drawer-link">Menu</a>
+        <a href="#localisation" class="drawer-link">Localisation</a>
+        <a href="#contact" class="drawer-link">Contact</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero section" id="accueil" aria-label="Héros">
+      <div class="container">
+        <div class="hero-card reveal">
+          <div class="hero-content">
+            <div>
+              <h1>City Meal</h1>
+              <p class="tagline">Saveur Authentique & Fast Food Premium</p>
+              <div class="hero-actions">
+                <a class="btn btn-primary" id="heroOrderBtn" href="#" aria-label="Commander maintenant sur WhatsApp">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    <path d="M20 11.9c0 4.4-3.6 8-8 8-1.4 0-2.8-.4-4-1l-4 1 1.1-3.8C4.4 14.9 4 13.4 4 11.9c0-4.4 3.6-8 8-8s8 3.6 8 8Z" stroke="rgba(20,10,2,.95)" stroke-width="2" />
+                    <path d="M9.2 9.2c.3-.6.5-.6.8-.6h.6c.2 0 .4.1.5.4l.8 1.9c.1.2 0 .5-.1.6l-.5.6c.5 1 1.4 1.8 2.3 2.3l.6-.5c.2-.2.4-.2.6-.1l1.9.8c.3.1.4.3.4.5v.6c0 .3 0 .5-.6.8-.5.3-1.7.7-3.8-.1-2.1-.9-4-2.8-4.9-4.9-.8-2.1-.4-3.3-.1-3.8Z" fill="rgba(20,10,2,.95)"/>
+                  </svg>
+                  Commander Maintenant
+                </a>
+                <a class="btn btn-ghost" href="#menu" aria-label="Voir le menu">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    <path d="M8 7h13M8 12h13M8 17h13" stroke="rgba(255,255,255,.92)" stroke-width="2" stroke-linecap="round"/>
+                    <path d="M3 7h.01M3 12h.01M3 17h.01" stroke="rgba(255,255,255,.92)" stroke-width="3" stroke-linecap="round"/>
+                  </svg>
+                  Voir le Menu
+                </a>
+              </div>
+            </div>
+
+            <aside class="hero-meta" aria-label="Informations rapides">
+              <span class="pill">
+                <span style="width:8px;height:8px;border-radius:99px;background:rgba(255,255,255,.92);display:inline-block"></span>
+                Commande rapide via WhatsApp
+              </span>
+              <p>Des plats marocains authentiques, des burgers premium, tacos, pizzas et boissons fraîches — préparés avec soin.</p>
+              <div class="hero-stats" aria-label="Atouts">
+                <div class="stat">
+                  <strong>Ingrédients frais</strong>
+                  <span>Qualité au quotidien</span>
+                </div>
+                <div class="stat">
+                  <strong>Service rapide</strong>
+                  <span>Fast food premium</span>
+                </div>
+                <div class="stat">
+                  <strong>11:00 – 23:30</strong>
+                  <span>Ouvert tous les jours</span>
+                </div>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="apropos" aria-label="À propos">
+      <div class="container">
+        <div class="reveal">
+          <h2 class="section-title">À propos</h2>
+          <p class="section-sub">City Meal vous propose des plats marocains authentiques et des fast foods savoureux préparés avec des ingrédients frais.</p>
+        </div>
+
+        <div class="grid-3">
+          <div class="feature reveal">
+            <div class="icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                <path d="M7 21h10M8 21c-.7-2.3-2-4-2-7.2C6 9 8.9 6.5 12 6.5S18 9 18 13.8c0 3.2-1.3 4.9-2 7.2" stroke="rgba(255,122,0,.95)" stroke-width="2" stroke-linecap="round"/>
+                <path d="M9 6c.2-1.7 1.5-3 3-3s2.8 1.3 3 3" stroke="rgba(255,122,0,.95)" stroke-width="2" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <h3>Fresh Ingredients</h3>
+            <p>Produits sélectionnés pour une saveur équilibrée et une qualité constante.</p>
+          </div>
+
+          <div class="feature reveal">
+            <div class="icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                <path d="M12 6v6l4 2" stroke="rgba(255,122,0,.95)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M21 12a9 9 0 1 1-9-9 9 9 0 0 1 9 9Z" stroke="rgba(255,122,0,.95)" stroke-width="2"/>
+              </svg>
+            </div>
+            <h3>Fast Service</h3>
+            <p>Préparation rapide et soignée, idéale pour une pause gourmande.</p>
+          </div>
+
+          <div class="feature reveal">
+            <div class="icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                <path d="M12 2l2.5 6.5L21 9l-5 4 1.6 6.8L12 16.8 6.4 19.8 8 13 3 9l6.5-.5L12 2Z" stroke="rgba(255,122,0,.95)" stroke-width="2" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <h3>Quality Food</h3>
+            <p>Portions généreuses, recettes maîtrisées et une finition premium.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="menu" aria-label="Menu">
+      <div class="container">
+        <div class="reveal">
+          <h2 class="section-title">Menu</h2>
+          <p class="section-sub">Choisissez vos articles, ajustez les quantités, puis cliquez <strong>Commander</strong> pour envoyer la commande automatiquement sur WhatsApp.</p>
+        </div>
+
+        <div class="menu-grid" id="menuGrid" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <section class="section" id="localisation" aria-label="Notre localisation">
+      <div class="container">
+        <div class="reveal">
+          <h2 class="section-title">Notre Localisation</h2>
+          <p class="section-sub">Trouvez City Meal facilement et ouvrez l’itinéraire directement sur Google Maps.</p>
+        </div>
+
+        <div class="map-card reveal">
+          <div class="map-top">
+            <div>
+              <div style="font-weight:900; letter-spacing:.2px;">City Meal</div>
+              <div class="address">Oujda, Maroc — Consultez la carte ci-dessous pour l’itinéraire.</div>
+            </div>
+            <a class="btn btn-primary" href="https://maps.app.goo.gl/PcSym2AWGB7ZuU347" target="_blank" rel="noopener" aria-label="Ouvrir dans Google Maps">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M12 21s7-5.1 7-11a7 7 0 1 0-14 0c0 5.9 7 11 7 11Z" stroke="rgba(20,10,2,.95)" stroke-width="2"/>
+                <path d="M12 10.5a2.2 2.2 0 1 0 0-4.4 2.2 2.2 0 0 0 0 4.4Z" fill="rgba(20,10,2,.95)"/>
+              </svg>
+              Ouvrir dans Google Maps
+            </a>
+          </div>
+          <div class="map-embed" aria-label="Carte Google Maps">
+            <iframe
+              src="https://maps.app.goo.gl/PcSym2AWGB7ZuU347"
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"
+              allowfullscreen
+              title="City Meal - Google Maps">
+            </iframe>
+          </div>
+          <div style="padding:14px; border-top:1px solid rgba(255,255,255,.08); color:var(--muted); font-size:13px; line-height:1.55;">
+            Adresse : City Meal, Oujda, Maroc
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="contact" aria-label="Contact">
+      <div class="container">
+        <div class="reveal">
+          <h2 class="section-title">Contact</h2>
+          <p class="section-sub">Besoin d’une commande rapide ? Contactez-nous par téléphone ou WhatsApp. Suivez-nous sur Instagram.</p>
+        </div>
+
+        <div class="contact-grid">
+          <div class="panel reveal" aria-label="Coordonnées">
+            <div style="font-weight:900; font-size:16px; letter-spacing:.2px;">Coordonnées</div>
+
+            <div class="contact-row">
+              <div class="left">
+                <div class="bubble" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                    <path d="M7 4h3l2 5-2 1c1 2 3 4 5 5l1-2 5 2v3c0 1.1-.9 2-2 2-8.3 0-15-6.7-15-15 0-1.1.9-2 2-2Z" fill="rgba(255,122,0,.95)"/>
+                  </svg>
+                </div>
+                <div>
+                  <strong>Téléphone</strong>
+                  <small>0616970672</small>
+                </div>
+              </div>
+              <a class="btn btn-ghost" href="tel:+212616970672" aria-label="Appeler City Meal">Appeler</a>
+            </div>
+
+            <div class="contact-row">
+              <div class="left">
+                <div class="bubble" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                    <path d="M20 11.9c0 4.4-3.6 8-8 8-1.4 0-2.8-.4-4-1l-4 1 1.1-3.8C4.4 14.9 4 13.4 4 11.9c0-4.4 3.6-8 8-8s8 3.6 8 8Z" stroke="rgba(255,122,0,.95)" stroke-width="2" />
+                    <path d="M9.2 9.2c.3-.6.5-.6.8-.6h.6c.2 0 .4.1.5.4l.8 1.9c.1.2 0 .5-.1.6l-.5.6c.5 1 1.4 1.8 2.3 2.3l.6-.5c.2-.2.4-.2.6-.1l1.9.8c.3.1.4.3.4.5v.6c0 .3 0 .5-.6.8-.5.3-1.7.7-3.8-.1-2.1-.9-4-2.8-4.9-4.9-.8-2.1-.4-3.3-.1-3.8Z" fill="rgba(255,122,0,.95)"/>
+                  </svg>
+                </div>
+                <div>
+                  <strong>WhatsApp</strong>
+                  <small>Commande instantanée</small>
+                </div>
+              </div>
+              <a class="btn btn-primary" id="contactWhatsappBtn" href="#" aria-label="Ouvrir WhatsApp">WhatsApp</a>
+            </div>
+
+            <div class="contact-row">
+              <div class="left">
+                <div class="bubble" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                    <path d="M7 2h10c2.8 0 5 2.2 5 5v10c0 2.8-2.2 5-5 5H7c-2.8 0-5-2.2-5-5V7c0-2.8 2.2-5 5-5Z" stroke="rgba(255,122,0,.95)" stroke-width="2"/>
+                    <path d="M12 17a5 5 0 1 0 0-10 5 5 0 0 0 0 10Z" stroke="rgba(255,122,0,.95)" stroke-width="2"/>
+                    <path d="M17.5 6.5h.01" stroke="rgba(255,122,0,.95)" stroke-width="4" stroke-linecap="round"/>
+                  </svg>
+                </div>
+                <div>
+                  <strong>Instagram</strong>
+                  <small>@city_meal_oujda</small>
+                </div>
+              </div>
+              <a class="btn btn-ghost" href="https://www.instagram.com/city_meal_oujda?igsh=YmdjdjJiZDZwZnhp" target="_blank" rel="noopener" aria-label="Ouvrir Instagram">Voir</a>
+            </div>
+
+            <p class="fineprint">Horaires d’ouverture : <strong style="color:rgba(255,255,255,.92)">11:00 – 23:30</strong></p>
+          </div>
+
+          <div class="panel reveal" aria-label="Réseaux sociaux">
+            <div style="font-weight:900; font-size:16px; letter-spacing:.2px;">Réseaux & Commande</div>
+            <p class="section-sub" style="margin:10px 0 0;">Commandez en un clic, ou suivez nos nouveautés.</p>
+
+            <div class="socials" style="margin-top:14px;">
+              <a class="social-btn" id="socialWhatsappBtn" href="#" aria-label="Commander sur WhatsApp">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="M20 11.9c0 4.4-3.6 8-8 8-1.4 0-2.8-.4-4-1l-4 1 1.1-3.8C4.4 14.9 4 13.4 4 11.9c0-4.4 3.6-8 8-8s8 3.6 8 8Z" stroke="rgba(255,255,255,.92)" stroke-width="2" />
+                  <path d="M9.2 9.2c.3-.6.5-.6.8-.6h.6c.2 0 .4.1.5.4l.8 1.9c.1.2 0 .5-.1.6l-.5.6c.5 1 1.4 1.8 2.3 2.3l.6-.5c.2-.2.4-.2.6-.1l1.9.8c.3.1.4.3.4.5v.6c0 .3 0 .5-.6.8-.5.3-1.7.7-3.8-.1-2.1-.9-4-2.8-4.9-4.9-.8-2.1-.4-3.3-.1-3.8Z" fill="rgba(255,255,255,.92)"/>
+                </svg>
+                WhatsApp
+              </a>
+
+              <a class="social-btn" href="https://www.instagram.com/city_meal_oujda?igsh=YmdjdjJiZDZwZnhp" target="_blank" rel="noopener" aria-label="Instagram City Meal">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="M7 2h10c2.8 0 5 2.2 5 5v10c0 2.8-2.2 5-5 5H7c-2.8 0-5-2.2-5-5V7c0-2.8 2.2-5 5-5Z" stroke="rgba(255,255,255,.92)" stroke-width="2"/>
+                  <path d="M12 17a5 5 0 1 0 0-10 5 5 0 0 0 0 10Z" stroke="rgba(255,255,255,.92)" stroke-width="2"/>
+                  <path d="M17.5 6.5h.01" stroke="rgba(255,255,255,.92)" stroke-width="4" stroke-linecap="round"/>
+                </svg>
+                Instagram
+              </a>
+
+              <a class="social-btn" href="tel:+212616970672" aria-label="Appeler City Meal">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="M7 4h3l2 5-2 1c1 2 3 4 5 5l1-2 5 2v3c0 1.1-.9 2-2 2-8.3 0-15-6.7-15-15 0-1.1.9-2 2-2Z" fill="rgba(255,255,255,.92)"/>
+                </svg>
+                Appeler
+              </a>
+            </div>
+
+            <div class="contact-row" style="margin-top:16px;">
+              <div class="left">
+                <div class="bubble" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                    <path d="M12 6v6l4 2" stroke="rgba(255,122,0,.95)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M21 12a9 9 0 1 1-9-9 9 9 0 0 1 9 9Z" stroke="rgba(255,122,0,.95)" stroke-width="2"/>
+                  </svg>
+                </div>
+                <div>
+                  <strong>Horaires</strong>
+                  <small>11:00 – 23:30</small>
+                </div>
+              </div>
+              <a class="btn btn-ghost" href="#localisation" aria-label="Voir la localisation">Localisation</a>
+            </div>
+
+            <p class="fineprint">Astuce : ajoutez plusieurs articles depuis une catégorie, puis appuyez sur <strong style="color:rgba(255,255,255,.92)">Commander</strong> pour générer le message WhatsApp automatiquement.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer" role="contentinfo">
+      <div class="container">
+        <div style="display:flex; justify-content:space-between; gap:14px; flex-wrap:wrap; align-items:center;">
+          <div>© <span id="year"></span> City Meal. Tous droits réservés.</div>
+          <div style="color:rgba(255,255,255,.55)">Design premium • Dark UI • Orange accent</div>
+        </div>
+      </div>
+    </footer>
+  </main>
+
+  <div class="backtop" id="backTop">
+    <a class="btn btn-ghost" href="#accueil" aria-label="Retour en haut">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <path d="M12 5l7 7M12 5l-7 7" stroke="rgba(255,255,255,.92)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M12 5v14" stroke="rgba(255,255,255,.92)" stroke-width="2" stroke-linecap="round"/>
+      </svg>
+      Haut
+    </a>
+  </div>
+
+  <script>
+    (function(){
+      const WHATSAPP_NUMBER = "212616970672";
+      const BASE_MESSAGE = "Bonjour City Meal, je veux commander :";
+      const waLink = (message) => `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+
+      // Hero/Contact WhatsApp buttons
+      const heroOrderBtn = document.getElementById('heroOrderBtn');
+      const contactWhatsappBtn = document.getElementById('contactWhatsappBtn');
+      const socialWhatsappBtn = document.getElementById('socialWhatsappBtn');
+      [heroOrderBtn, contactWhatsappBtn, socialWhatsappBtn].forEach(btn => {
+        if(!btn) return;
+        btn.setAttribute('href', waLink(BASE_MESSAGE + "\n"));
+        btn.setAttribute('target', '_blank');
+        btn.setAttribute('rel', 'noopener');
+      });
+
+      // Mobile drawer
+      const burgerBtn = document.getElementById('burgerBtn');
+      const drawer = document.getElementById('mobileDrawer');
+      const drawerLinks = document.querySelectorAll('.drawer-link');
+      function setDrawer(open){
+        drawer.classList.toggle('open', open);
+        burgerBtn?.setAttribute('aria-expanded', open ? 'true' : 'false');
+      }
+      burgerBtn?.addEventListener('click', () => setDrawer(!drawer.classList.contains('open')));
+      drawerLinks.forEach(a => a.addEventListener('click', () => setDrawer(false)));
+
+      // Reveal
+      const io = new IntersectionObserver((entries)=>{
+        entries.forEach(e=>{
+          if(e.isIntersecting){
+            e.target.classList.add('show');
+            io.unobserve(e.target);
+          }
+        });
+      }, {threshold: 0.12});
+      document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+      // Back to top
+      const backTop = document.getElementById('backTop');
+      const onScroll = () => {
+        const show = window.scrollY > 700;
+        backTop.classList.toggle('show', show);
+      };
+      window.addEventListener('scroll', onScroll, {passive:true});
+      onScroll();
+
+      // Footer year
+      document.getElementById('year').textContent = new Date().getFullYear();
+
+      // Menu data
+      const menuData = [
+        {
+          id: "plats-marocains",
+          title: "PLATS MAROCAINS",
+          image: "https://images.unsplash.com/photo-1541518763669-27fef04b14ea?auto=format&fit=crop&w=600&q=80",
+          note: "Tradition, générosité et saveurs authentiques.",
+          items: [
+            { name: "Salade Marocaine", price: "10 DH" },
+            { name: "Viande Légumes", price: "30 DH" },
+            { name: "Poulet Rôti", price: "90 DH" },
+            { name: "كرعين", price: "35 DH" },
+            { name: "دوارة (لوبية،الحمص) ", price: "20 DH" }
+          ]
+        },
+        {
+          id: "sandwichs",
+          title: "SANDWICH",
+          image: "https://images.unsplash.com/photo-1550507992-eb63ffee0847?auto=format&amp;fit=crop&amp;w=600&amp;q=80",
+          note: "Simple, rapide et délicieux — parfait à emporter.",
+          items: [
+            { name: "Sandwich Dinde", price: "20 DH" },
+            { name: "Sandwich Viande Hachée", price: "22 DH" },
+            { name: "Sandwich Mixte", price: "25 DH" },
+            { name: "Sandwich Thon", price: "18 DH" }
+          ]
+        },
+        {
+          id: "panini",
+          title: "PANINI",
+          image: "https://images.unsplash.com/photo-1528735602780-2552fd46c7af?auto=format&fit=crop&w=600&q=80",
+          note: "Croustillant, chaud et gourmand.",
+          items: [
+            { name: "Panini Poulet", price: "22 DH" },
+            { name: "Panini Viande Hachée", price: "22 DH" },
+            { name: "Panini Mixte", price: "25 DH" },
+            { name: "Panini Thon", price: "18 DH" }
+          ]
+        },
+        {
+          id: "poutine",
+          title: "POUTINE",
+          image: "https://images.unsplash.com/photo-1604908176997-125f25cc6f3d?auto=format&fit=crop&w=600&q=80",
+          note: "Un confort food premium, généreux et savoureux.",
+          items: [
+            { name: "Poutine Dinde", price: "35 DH" },
+            { name: "Poutine Viande Hachée", price: "38 DH" },
+            { name: "Poutine Mixte", price: "40 DH" }
+          ]
+        },
+        {
+          id: "nugettes",
+          title: "NUGETTES (NUGGETS)",
+          image: "https://images.unsplash.com/photo-1562967916-eb82221dfb92?auto=format&fit=crop&w=1400&q=70",
+          note: "Croustillantes, dorées, irrésistibles.",
+          items: [
+            { name: "4 Pièces", price: "15 DH" },
+            { name: "7 Pièces", price: "20 DH" },
+            { name: "10 Pièces", price: "25 DH" },
+            { name: "1 Muslitos Meal", price: "5 DH" }
+          ]
+        },
+        {
+          id: "tacos",
+          title: "TACOS",
+          image: "https://images.unsplash.com/photo-1599974579688-8dbdd335c77f?auto=format&fit=crop&w=600&q=80",
+          note: "Tacos premium, généreux et bien garnis.",
+          groups: [
+            {
+              subhead: null,
+              items: [
+                { name: "Tacos Dinde", price: "30 DH" },
+                { name: "Tacos Viande Hachée", price: "32 DH" },
+                { name: "Tacos Mixte", price: "32 DH" },
+                { name: "Tacos Nuggets", price: "32 DH" },
+                { name: "Tacos Cordon Bleu", price: "35 DH" }
+              ]
+            },
+            {
+              subhead: "TACOS XL (Taille XL)",
+              items: [
+                { name: "Tacos Dinde XL", price: "40 DH" },
+                { name: "Tacos Viande Hachée XL", price: "42 DH" },
+                { name: "Tacos Mixte XL", price: "44 DH" },
+                { name: "Tacos Nuggets XL", price: "44 DH" }
+              ]
+            }
+          ]
+        },
+        {
+          id: "burger",
+          title: "BURGER",
+          image: "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=1400&q=70",
+          note: "Steak, poulet, double… le burger comme vous l’aimez.",
+          items: [
+            { name: "Hamburger", price: "22 DH" },
+            { name: "Cheeseburger", price: "25 DH" },
+            { name: "Big Burger", price: "32 DH" },
+            { name: "Chicken Burger", price: "30 DH" },
+            { name: "Double Chicken Burger", price: "40 DH" },
+            { name: "Chicken Beef Burger", price: "40 DH" },
+            { name: "Dynamite Burger", price: "45 DH" }
+          ]
+        },
+        {
+          id: "pizzas",
+          title: "LES PIZZAS",
+          image: "https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=600&q=80",
+          note: "Tailles disponibles : S | M (prix affichés).",
+          items: [
+            { name: "Margarita", price: "18 DH | 25 DH", meta: "S | M" },
+            { name: "Thon", price: "22 DH | 30 DH", meta: "S | M" },
+            { name: "Poulet", price: "25 DH | 30 DH", meta: "S | M" },
+            { name: "Viande Hachée", price: "25 DH | 30 DH", meta: "S | M" },
+            { name: "Fruits de Mer", price: "30 DH | 38 DH", meta: "S | M" },
+            { name: "Végétarienne", price: "20 DH | 28 DH", meta: "S | M" },
+            { name: "Quatre Saisons", price: "30 DH | 38 DH", meta: "S | M" }
+          ]
+        },
+        {
+          id: "shawarma",
+          title: "SHAWARMA",
+          image: "https://images.unsplash.com/photo-1529006557810-274b9b2fc783?auto=format&fit=crop&w=600&q",
+          note: "Savoureux, tendre, épicé juste comme il faut.",
+          items: [
+            { name: "Shawarma", price: "25 DH" },
+            { name: "Shawarma Extra", price: "30 DH" }
+          ]
+        },
+        {
+          id: "boissons",
+          title: "BOISSONS",
+          image: "https://images.unsplash.com/photo-1544145945-f90425340c7e?auto=format&fit=crop&w=1400&q=70",
+          note: "Jus frais, mix et recettes spéciales.",
+          groups: [
+            {
+              subhead: "JUS SIMPLES",
+              items: [
+                { name: "Jus de Citron", price: "10 DH" },
+                { name: "Jus d'Orange", price: "12 DH" },
+                { name: "Jus de Banane", price: "10 DH" },
+                { name: "Jus de Pomme", price: "10 DH" },
+                { name: "Jus de Pêche", price: "12 DH" },
+                { name: "Jus d'Avocat Mangue", price: "15 DH" }
+              ]
+            },
+            {
+              subhead: "JUS MIX",
+              items: [
+                { name: "Jus de Fraise", price: "15 DH" },
+                { name: "Jus de Kiwi", price: "20 DH" },
+                { name: "Panaché Tropical", price: "17 DH" },
+                { name: "Citron Gingembre", price: "15 DH" },
+                { name: "Avocat Fruits Secs", price: "18 DH" }
+              ]
+            },
+            {
+              subhead: "JUS SPÉCIAUX",
+              items: [
+                { name: "Concombre Orange", price: "15 DH" },
+                { name: "Betterave Orange", price: "20 DH" },
+                { name: "Kiwi Ananas Orange", price: "25 DH" },
+                { name: "Banane Fraise", price: "18 DH" },
+                { name: "Mangue Ananas", price: "15 DH" }
+              ]
+            }
+          ]
+        },
+        {
+          id: "plats-principaux",
+          title: "PLATS PRINCIPAUX",
+          image: "https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=600&q=80",
+          note: "Repas complets, équilibrés et généreux.",
+          items: [
+            { name: "Plat Dinde", price: "38 DH" },
+            { name: "Plat Viande Hachée", price: "40 DH" },
+            { name: "Plat Mixte", price: "45 DH" },
+            { name: "Plat Nuggets", price: "38 DH" },
+            { name: "Plat Cordon Bleu", price: "42 DH" },
+            { name: "Plat Fruits de Mer", price: "42 DH" },
+            { name: "Plat Gourmet", price: "47 DH" }
+          ]
+        }
+      ];
+
+      const menuGrid = document.getElementById('menuGrid');
+
+      const escapeHtml = (s) => String(s)
+        .replaceAll('&', '&amp;')
+        .replaceAll('<', '&lt;')
+        .replaceAll('>', '&gt;')
+        .replaceAll('"', '&quot;')
+        .replaceAll("'", '&#039;');
+
+      const createRow = (catId, item, idx) => {
+        const row = document.createElement('div');
+        row.className = 'menu-row';
+        row.dataset.cat = catId;
+        row.dataset.item = item.name;
+
+        const left = document.createElement('div');
+        left.className = 'item-title';
+        left.innerHTML = `<strong title="${escapeHtml(item.name)}">${escapeHtml(item.name)}</strong>${item.meta ? `<small>${escapeHtml(item.meta)}</small>` : ``}`;
+
+        const right = document.createElement('div');
+        right.className = 'item-right';
+
+        const price = document.createElement('div');
+        price.className = 'price';
+        price.textContent = item.price;
+
+        const qty = document.createElement('div');
+        qty.className = 'qty';
+        qty.setAttribute('role', 'group');
+        qty.setAttribute('aria-label', `Quantité pour ${item.name}`);
+
+        const minus = document.createElement('button');
+        minus.type = 'button';
+        minus.textContent = '−';
+        minus.setAttribute('aria-label', `Diminuer ${item.name}`);
+
+        const input = document.createElement('input');
+        input.type = 'text';
+        input.inputMode = 'numeric';
+        input.value = '0';
+        input.setAttribute('aria-label', `Quantité ${item.name}`);
+        input.dataset.role = 'qty';
+        input.dataset.name = item.name;
+
+        const plus = document.createElement('button');
+        plus.type = 'button';
+        plus.textContent = '+';
+        plus.setAttribute('aria-label', `Augmenter ${item.name}`);
+
+        const clampQty = (n) => Math.max(0, Math.min(99, n));
+
+        const setQty = (n) => {
+          input.value = String(clampQty(n));
+        };
+
+        minus.addEventListener('click', () => setQty(parseInt(input.value || '0', 10) - 1));
+        plus.addEventListener('click', () => setQty(parseInt(input.value || '0', 10) + 1));
+        input.addEventListener('blur', () => {
+          const cleaned = String(input.value).replace(/[^\d]/g,'');
+          setQty(parseInt(cleaned || '0', 10));
+        });
+
+        qty.append(minus, input, plus);
+        right.append(price, qty);
+
+        row.append(left, right);
+        return row;
+      };
+
+      const buildCategoryCard = (cat) => {
+        const card = document.createElement('article');
+        card.className = 'menu-card reveal';
+        card.id = cat.id;
+
+        const media = document.createElement('div');
+        media.className = 'menu-media';
+        const img = document.createElement('img');
+        img.loading = 'lazy';
+        img.alt = `Image ${cat.title}`;
+        img.src = cat.image;
+        media.appendChild(img);
+
+        const bar = document.createElement('div');
+        bar.className = 'menu-bar';
+        bar.innerHTML = `<span>${escapeHtml(cat.title)}</span><span style="font-weight:900; opacity:.95;">City Meal</span>`;
+
+        const body = document.createElement('div');
+        body.className = 'menu-body';
+        body.innerHTML = `<p class="menu-note">${escapeHtml(cat.note || '')}</p>`;
+
+        const list = document.createElement('div');
+        list.className = 'menu-list';
+
+        const addItems = (items) => items.forEach((it, idx) => list.appendChild(createRow(cat.id, it, idx)));
+
+        if (cat.groups && Array.isArray(cat.groups)){
+          cat.groups.forEach((g) => {
+            if (g.subhead){
+              const sh = document.createElement('div');
+              sh.className = 'subhead';
+              sh.textContent = g.subhead;
+              list.appendChild(sh);
+            }
+            addItems(g.items || []);
+          });
+        } else {
+          addItems(cat.items || []);
+        }
+
+        body.appendChild(list);
+
+        const footer = document.createElement('div');
+        footer.className = 'menu-footer';
+        const hint = document.createElement('div');
+        hint.className = 'hint';
+        hint.textContent = "Sélectionnez vos quantités, puis envoyez la commande sur WhatsApp.";
+        const order = document.createElement('a');
+        order.className = 'btn btn-primary';
+        order.href = '#';
+        order.setAttribute('role', 'button');
+        order.setAttribute('aria-label', `Commander ${cat.title} sur WhatsApp`);
+        order.innerHTML = `
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M20 11.9c0 4.4-3.6 8-8 8-1.4 0-2.8-.4-4-1l-4 1 1.1-3.8C4.4 14.9 4 13.4 4 11.9c0-4.4 3.6-8 8-8s8 3.6 8 8Z" stroke="rgba(20,10,2,.95)" stroke-width="2" />
+            <path d="M9.2 9.2c.3-.6.5-.6.8-.6h.6c.2 0 .4.1.5.4l.8 1.9c.1.2 0 .5-.1.6l-.5.6c.5 1 1.4 1.8 2.3 2.3l.6-.5c.2-.2.4-.2.6-.1l1.9.8c.3.1.4.3.4.5v.6c0 .3 0 .5-.6.8-.5.3-1.7.7-3.8-.1-2.1-.9-4-2.8-4.9-4.9-.8-2.1-.4-3.3-.1-3.8Z" fill="rgba(20,10,2,.95)"/>
+          </svg>
+          Commander
+        `;
+
+        order.addEventListener('click', (e) => {
+          e.preventDefault();
+          const rows = card.querySelectorAll('input[data-role="qty"]');
+          const selected = [];
+          rows.forEach(input => {
+            const q = parseInt(input.value || '0', 10);
+            if (q > 0){
+              const name = input.dataset.name || 'Article';
+              selected.push(`- ${q} × ${name}`);
+            }
+          });
+
+          let message = BASE_MESSAGE + "\n";
+          message += `\nCatégorie: ${cat.title}\n`;
+
+          if (selected.length === 0){
+            message += "\n(Aucun article sélectionné)\n";
+            message += "\nMerci de me conseiller.";
+          } else {
+            message += "\n" + selected.join("\n");
+            message += "\n\nMerci.";
+          }
+
+          window.open(waLink(message), "_blank", "noopener");
+        });
+
+        footer.append(hint, order);
+
+        card.append(media, bar, body, footer);
+        return card;
+      };
+
+      // Render menu
+      menuData.forEach(cat => menuGrid.appendChild(buildCategoryCard(cat)));
+
+      // Observe newly added reveal elements
+      document.querySelectorAll('.menu-card.reveal').forEach(el => io.observe(el));
+
+      // Extra: if maps.app.goo.gl blocks iframe in some browsers, show graceful fallback on error
+      const mapIframe = document.querySelector('.map-embed iframe');
+      if (mapIframe){
+        let fallbackShown = false;
+        const showFallback = () => {
+          if (fallbackShown) return;
+          fallbackShown = true;
+          const wrap = mapIframe.parentElement;
+          wrap.innerHTML = `
+            <div style="height:100%; display:grid; place-items:center; padding:18px;">
+              <div style="text-align:center; max-width:560px;">
+                <div style="font-weight:900; font-size:16px; margin-bottom:6px;">Carte indisponible en intégration</div>
+                <div style="color:var(--muted); line-height:1.6; margin-bottom:14px;">
+                  Ouvrez la localisation directement dans Google Maps.
+                </div>
+                <a class="btn btn-primary" href="https://maps.app.goo.gl/PcSym2AWGB7ZuU347" target="_blank" rel="noopener">Ouvrir dans Google Maps</a>
+              </div>
+            </div>
+          `;
+        };
+        mapIframe.addEventListener('error', showFallback);
+        setTimeout(() => {
+          try{
+            // If still not loaded (best-effort), offer fallback
+            if (!mapIframe.contentWindow) showFallback();
+          }catch(e){
+            // Cross-origin can throw; keep iframe as-is
+          }
+        }, 3500);
+      }
+    })();
+  </script>
+</body>
+</html>
